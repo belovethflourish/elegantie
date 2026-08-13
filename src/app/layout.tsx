@@ -25,11 +25,20 @@ export const metadata: Metadata = {
   },
   description:
     "Elegantie is a modern luxury fashion house for women, men, teenagers, and children. Considered pieces, refined tailoring, and quiet luxury.",
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: "/apple-icon.png",
+    shortcut: "/icon.png",
+  },
   openGraph: {
     title: `${SITE.name} · Premium Fashion`,
     description: SITE.tagline,
     siteName: SITE.name,
     type: "website",
+    images: [{ url: "/icon.png", width: 512, height: 512, alt: "Elegantie" }],
   },
 };
 
