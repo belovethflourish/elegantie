@@ -34,6 +34,7 @@ export async function getCategories(): Promise<Category[]> {
 export async function getProducts(options?: {
   categorySlug?: string;
   search?: string;
+  tag?: string;
   isNew?: boolean;
   isBestseller?: boolean;
   isTrending?: boolean;
@@ -60,6 +61,7 @@ export async function getProducts(options?: {
       );
     }
   }
+  if (options?.tag) query = query.contains("tags", [options.tag]);
   if (options?.isNew) query = query.eq("is_new", true);
   if (options?.isBestseller) query = query.eq("is_bestseller", true);
   if (options?.isTrending) query = query.eq("is_trending", true);

@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Autoplay, Navigation, Pagination } from "swiper/modules";
+import { Autoplay, EffectCoverflow, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
+import "swiper/css/effect-coverflow";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { COLLECTIONS } from "@/lib/constants";
@@ -19,15 +20,19 @@ export function CollectionCarousel() {
         </div>
       </div>
       <Swiper
-        modules={[Autoplay, Navigation, Pagination]}
-        slidesPerView={1.1}
+        modules={[Autoplay, EffectCoverflow, Navigation, Pagination]}
+        effect="coverflow"
+        coverflowEffect={{ rotate: 8, stretch: 0, depth: 120, modifier: 1.2, slideShadows: false }}
+        slidesPerView={1.15}
         spaceBetween={16}
+        centeredSlides
         loop
         grabCursor
-        autoplay={{ delay: 3800, disableOnInteraction: false }}
+        speed={800}
+        autoplay={{ delay: 3600, disableOnInteraction: false, pauseOnMouseEnter: true }}
         navigation
         pagination={{ clickable: true }}
-        breakpoints={{ 768: { slidesPerView: 2.1 }, 1100: { slidesPerView: 3.1 } }}
+        breakpoints={{ 768: { slidesPerView: 2.2 }, 1100: { slidesPerView: 3 } }}
         className="!pb-14"
       >
         {COLLECTIONS.map((collection) => (

@@ -9,7 +9,7 @@ export default async function MenPage() {
   return (
     <CollectionBrowser
       title="Men"
-      subtitle="Architectural tailoring and quiet luxury essentials."
+      subtitle="Architectural tailoring, plus agbada, senator kaftans, and dashiki for ceremony and everyday."
       products={products}
     />
   );

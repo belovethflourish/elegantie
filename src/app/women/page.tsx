@@ -9,7 +9,7 @@ export default async function WomenPage() {
   return (
     <CollectionBrowser
       title="Women"
-      subtitle="Sculpted silhouettes and considered fabrics for the modern wardrobe."
+      subtitle="Sculpted silhouettes, considered fabrics, and African traditionals — Ankara, aso oke, lace, and kente."
       products={products}
     />
   );

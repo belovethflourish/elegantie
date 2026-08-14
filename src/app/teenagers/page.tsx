@@ -9,7 +9,7 @@ export default async function TeenagersPage() {
   return (
     <CollectionBrowser
       title="Teenagers"
-      subtitle="Elevated essentials for a new generation of style."
+      subtitle="Elevated essentials and modern heritage — Ankara sets, dashiki tees, and kente minis."
       products={products}
     />
   );

@@ -52,28 +52,28 @@ export const COLLECTIONS = [
   {
     slug: "women",
     title: "Women",
-    subtitle: "Sculpted silhouettes, considered fabrics.",
+    subtitle: "Tailoring, silk, and African traditionals.",
     image:
       "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=80",
   },
   {
     slug: "men",
     title: "Men",
-    subtitle: "Architectural tailoring, quiet luxury.",
+    subtitle: "Tailoring, agbada, and senator sets.",
     image:
       "https://images.unsplash.com/photo-1490578474895-699c2d73bb0d?auto=format&fit=crop&w=1600&q=80",
   },
   {
     slug: "teenagers",
     title: "Teenagers",
-    subtitle: "A new generation of elevated essentials.",
+    subtitle: "Street essentials and modern heritage.",
     image:
       "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1600&q=80",
   },
   {
     slug: "children",
     title: "Children",
-    subtitle: "Thoughtful pieces made to last.",
+    subtitle: "Celebration pieces, including mini agbada.",
     image:
       "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=1600&q=80",
   },
@@ -81,11 +81,11 @@ export const COLLECTIONS = [
 
 export const LOOKBOOK = [
   "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1507152832244-10d45c7eda57?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=900&q=80",
   "https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=900&q=80",
   "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1589156229687-482c8856512b?auto=format&fit=crop&w=900&q=80",
 ];
 
 export const TESTIMONIALS = [
@@ -108,6 +108,13 @@ export const TESTIMONIALS = [
     location: "Edinburgh",
     quote:
       "Elegantie has become our family’s wardrobe. The children’s pieces wash well and still look considered.",
+    rating: 5,
+  },
+  {
+    name: "Chioma Adeyemi",
+    location: "Lagos / London",
+    quote:
+      "The aso oke iro and buba was perfect for my sister’s wedding. Traditional, but cut like couture.",
     rating: 5,
   },
   {

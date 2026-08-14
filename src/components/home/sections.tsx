@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Autoplay, Pagination } from "swiper/modules";
+import { Autoplay, EffectFade, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
+import "swiper/css/effect-fade";
 import "swiper/css/pagination";
 import { LOOKBOOK, TESTIMONIALS } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
@@ -12,27 +13,64 @@ import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { toast } from "sonner";
 
+const SEASONAL = [
+  {
+    image: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=2000&q=80",
+    kicker: "Seasonal",
+    title: "The evening edit",
+    copy: "Silk, light wool, and jewellery-light accessories for late summer nights.",
+    href: "/sale",
+    label: "Shop the edit",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1507152832244-10d45c7eda57?auto=format&fit=crop&w=2000&q=80",
+    kicker: "Heritage",
+    title: "Owambe, refined",
+    copy: "Ankara gowns, aso oke, and lace gele sets for weddings and naming ceremonies.",
+    href: "/women",
+    label: "Shop traditionals",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=2000&q=80",
+    kicker: "Grooms",
+    title: "The agbada edit",
+    copy: "Royal brocade, senator kaftans, and fila — cut for presence.",
+    href: "/men",
+    label: "Shop men",
+  },
+];
+
 export function SeasonalBanner() {
   return (
-    <section className="relative my-10 min-h-[420px] overflow-hidden bg-[#111]">
-      <Image
-        src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=2000&q=80"
-        alt="Seasonal collection"
-        fill
-        className="object-cover opacity-70"
-      />
-      <div className="container-page relative flex min-h-[420px] items-center">
-        <div className="max-w-lg text-white">
-          <p className="text-xs uppercase tracking-[0.28em] text-[#FF7A00]">Seasonal</p>
-          <h2 className="mt-3 text-4xl md:text-6xl">The evening edit</h2>
-          <p className="mt-4 text-sm text-white/80">
-            Silk, light wool, and jewellery-light accessories for late summer nights.
-          </p>
-          <Button asChild variant="orange" className="mt-6">
-            <Link href="/sale">Shop the edit</Link>
-          </Button>
-        </div>
-      </div>
+    <section className="relative my-10 min-h-[420px] overflow-hidden bg-[#111] text-white">
+      <Swiper
+        modules={[Autoplay, EffectFade, Pagination]}
+        effect="fade"
+        fadeEffect={{ crossFade: true }}
+        speed={800}
+        loop
+        autoplay={{ delay: 4800, disableOnInteraction: false }}
+        pagination={{ clickable: true }}
+        className="hero-swiper min-h-[420px]"
+      >
+        {SEASONAL.map((slide) => (
+          <SwiperSlide key={slide.title}>
+            <div className="relative min-h-[420px]">
+              <Image src={slide.image} alt={slide.title} fill className="object-cover opacity-70" />
+              <div className="container-page relative flex min-h-[420px] items-center">
+                <div className="max-w-lg">
+                  <p className="text-xs uppercase tracking-[0.28em] text-[#FF7A00]">{slide.kicker}</p>
+                  <h2 className="mt-3 text-4xl md:text-6xl">{slide.title}</h2>
+                  <p className="mt-4 text-sm text-white/80">{slide.copy}</p>
+                  <Button asChild variant="orange" className="mt-6">
+                    <Link href={slide.href}>{slide.label}</Link>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </SwiperSlide>
+        ))}
+      </Swiper>
     </section>
   );
 }
@@ -44,9 +82,10 @@ export function ReviewsCarousel() {
       <h2 className="mt-2 text-4xl">Clients on Elegantie</h2>
       <Swiper
         modules={[Autoplay, Pagination]}
-        autoplay={{ delay: 5000 }}
+        autoplay={{ delay: 5000, disableOnInteraction: false }}
         pagination={{ clickable: true }}
         loop
+        speed={700}
         className="mt-10 !pb-12"
         slidesPerView={1}
         breakpoints={{ 768: { slidesPerView: 2 }, 1100: { slidesPerView: 3 } }}

@@ -2,13 +2,14 @@
 
 import { useMemo, useState } from "react";
 import { ProductGrid } from "@/components/product/product-grid";
+import { ProductSlider } from "@/components/product/product-slider";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { getDisplayPrice } from "@/lib/utils";
 import type { Product } from "@/types";
 
-const ALL_SIZES = ["XS", "S", "M", "L", "XL", "XXL", "One Size"];
-const ALL_COLORS = ["Black", "White", "Ivory", "Navy", "Camel", "Orange"];
+const ALL_SIZES = ["XS", "S", "M", "L", "XL", "XXL", "One Size", "2-3Y", "4-5Y", "6-7Y"];
+const ALL_COLORS = ["Black", "White", "Ivory", "Navy", "Camel", "Orange", "Gold", "Emerald"];
 
 export function CollectionBrowser({
   title,
@@ -24,9 +25,15 @@ export function CollectionBrowser({
   const [layout, setLayout] = useState<"grid" | "list">("grid");
   const [size, setSize] = useState("");
   const [color, setColor] = useState("");
-  const [maxPrice, setMaxPrice] = useState(400);
+  const [heritageOnly, setHeritageOnly] = useState(false);
+  const [maxPrice, setMaxPrice] = useState(500);
   const [page, setPage] = useState(1);
-  const perPage = 8;
+  const perPage = 12;
+
+  const heritage = useMemo(
+    () => products.filter((p) => p.tags.includes("african") || p.tags.includes("heritage")),
+    [products],
+  );
 
   const filtered = useMemo(() => {
     let list = [...products];
@@ -39,6 +46,9 @@ export function CollectionBrowser({
           p.tags.some((t) => t.toLowerCase().includes(q)),
       );
     }
+    if (heritageOnly) {
+      list = list.filter((p) => p.tags.includes("african") || p.tags.includes("heritage"));
+    }
     if (size) list = list.filter((p) => p.sizes.includes(size));
     if (color) list = list.filter((p) => p.colors.some((c) => c.name.toLowerCase() === color.toLowerCase()));
     list = list.filter((p) => getDisplayPrice(p.price, p.discount_price).current <= maxPrice);
@@ -48,7 +58,7 @@ export function CollectionBrowser({
       list.sort((a, b) => getDisplayPrice(b.price, b.discount_price).current - getDisplayPrice(a.price, a.discount_price).current);
     if (sort === "newest") list.sort((a, b) => +new Date(b.created_at) - +new Date(a.created_at));
     return list;
-  }, [products, query, sort, size, color, maxPrice]);
+  }, [products, query, sort, size, color, maxPrice, heritageOnly]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / perPage));
   const visible = filtered.slice((page - 1) * perPage, page * perPage);
@@ -59,12 +69,28 @@ export function CollectionBrowser({
       <h1 className="mt-2 text-4xl md:text-6xl">{title}</h1>
       {subtitle && <p className="mt-3 max-w-2xl text-[#111]/70">{subtitle}</p>}
 
+      {heritage.length > 0 && (
+        <section className="mt-10">
+          <p className="text-xs uppercase tracking-[0.28em] text-[#FF7A00]">Heritage</p>
+          <h2 className="mt-2 text-3xl">African traditionals</h2>
+          <div className="mt-6">
+            <ProductSlider products={heritage} />
+          </div>
+        </section>
+      )}
+
       <div className="mt-10 grid gap-8 lg:grid-cols-[240px_1fr]">
         <aside className="space-y-6">
           <Input placeholder="Search this collection" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} />
+          <button
+            onClick={() => { setHeritageOnly(!heritageOnly); setPage(1); }}
+            className={`w-full border px-3 py-2 text-left text-xs uppercase tracking-[0.16em] ${heritageOnly ? "border-[#FF7A00] text-[#FF7A00]" : "border-[#111]/20"}`}
+          >
+            African traditionals
+          </button>
           <div>
             <p className="mb-2 text-xs uppercase tracking-[0.18em]">Price to £{maxPrice}</p>
-            <input type="range" min={20} max={400} value={maxPrice} onChange={(e) => setMaxPrice(Number(e.target.value))} className="w-full" />
+            <input type="range" min={20} max={500} value={maxPrice} onChange={(e) => setMaxPrice(Number(e.target.value))} className="w-full" />
           </div>
           <div>
             <p className="mb-2 text-xs uppercase tracking-[0.18em]">Size</p>
@@ -101,7 +127,11 @@ export function CollectionBrowser({
               <Button size="sm" variant={layout === "list" ? "default" : "outline"} onClick={() => setLayout("list")}>List</Button>
             </div>
           </div>
-          <ProductGrid products={visible} layout={layout} />
+          {layout === "grid" ? (
+            <ProductGrid products={visible} />
+          ) : (
+            <ProductGrid products={visible} layout="list" />
+          )}
           <div className="mt-10 flex justify-center gap-2">
             {Array.from({ length: pages }).map((_, i) => (
               <button

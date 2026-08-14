@@ -62,6 +62,27 @@ h1, h2, h3, h4 {
   color: #111111 !important;
 }
 
+.hero-swiper {
+  min-height: 88vh;
+}
+
+.hero-swiper .swiper-pagination-bullet {
+  background: #ffffff !important;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  background: #ff7a00 !important;
+}
+
+.hero-swiper .swiper-button-next,
+.hero-swiper .swiper-button-prev {
+  color: #ffffff !important;
+}
+
+.product-swiper .swiper-slide {
+  height: auto;
+}
+
 img {
   max-width: 100%;
 }

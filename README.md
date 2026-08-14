@@ -68,11 +68,17 @@ Then visit `/admin`.
 
 ### Google login
 
-In the Supabase dashboard enable Google under Authentication → Providers. Add redirect URL:
+1. Open [Authentication → URL Configuration](https://supabase.com/dashboard/project/tojhjvgbcdmzjzullvpi/auth/url-configuration).
+2. Set **Site URL** to `https://elegantie.vercel.app`
+3. Add **Redirect URLs**:
+   - `https://elegantie.vercel.app/auth/callback`
+   - `http://localhost:3000/auth/callback`
+4. Open [Authentication → Providers → Google](https://supabase.com/dashboard/project/tojhjvgbcdmzjzullvpi/auth/providers).
+5. Enable Google and paste your Google Cloud **Client ID** and **Client Secret**.
+6. In Google Cloud Console, set the authorised redirect URI to:
+   `https://tojhjvgbcdmzjzullvpi.supabase.co/auth/v1/callback`
 
-`https://<project>.supabase.co/auth/v1/callback`
-
-and site URL `http://localhost:3000` (plus your Vercel domain).
+The storefront already has a “Continue with Google” button on login and signup.
 
 ## Stripe
 

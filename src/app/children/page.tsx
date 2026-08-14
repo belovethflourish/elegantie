@@ -9,7 +9,7 @@ export default async function ChildrenPage() {
   return (
     <CollectionBrowser
       title="Children"
-      subtitle="Thoughtful childrenswear in considered fabrics."
+      subtitle="Thoughtful childrenswear, including mini agbada, Ankara party dresses, and dashiki sets."
       products={products}
     />
   );
